@@ -50,11 +50,74 @@ myProcedure.launch(function(errors){
 
 ```
 
-###Race
-Lanzar n tareas de forma asíncrona, de forma que en el momento que las n tareas finalicen, obtendremos el conjunto de resultados.
+##Métodos
+###myProcedure.add( [*taskName*] , *task*, [*taskParams*] );
+Este método permite añadir tareas al procedimiento. Las tareas se añaden, pero no se lanzan.
++ *taskName*: Opcional. **String** nombre de la tarea.
++ *task*: tarea o función que se añade al procedimiento. Cualquier tarea ejecutada dentro de un procedimiento recibe un controlador para finalizar la tarea: **done();**. Este controlador posibilita informar de un error y/o pasar parámetros al siguiente task en orden de ejecución si fuera necesario. 
++ *taskParams*: Opcional. Parámetros con los que será llamado el task.
+**Creación de task con nombre**
+```javascript
+myProcedure.add("Job-1",function(done){console.log("Tarea 1");done();});
+```
 
-###Lanzar tareas de forma secuencial.
+**Finalización con error**
+```javascript
+myProcedure.add(function(done){console.log("Tarea 2");done(new Error());});
+```
 
+**Finalización enviando parámetros**
+```javascript
+myProcedure.add(function(done){console.log("Tarea 3");done.result("OK");});
+//Recogida de los parámetros mediante result
+myProcedure.add(function(result,done){console.log("Tarea 1");done();});
+```
+
+**Adicción de tarea indicando los parámetros que se le pasarán cuando sea su turno de ejecución**
+```javascript
+myProcedure.add("Job-1",function(x,done){console.log("Tarea: "+x);done();}, x++; );
+```
+
+###myProcedure.queue()
+Empaqueta las tareas para su ejecución de forma secuencial. Permite que de tarea a tarea se pasen parámetros mediante *done.result()*, recibiendo la siguiente tarea por parámetro estos valores.
+```javascript
+myProcedure.add(function(done){console.log("Tarea 3");done.result("OK");});
+//Recogida de los parámetros mediante result
+myProcedure.add(function(result,done){console.log("Tarea 1");done();});
+
+myProcedure.queue();
+```
+
+La recogida de resultados de la ejecución de la tarea anterior se podrá realizar sólo cuando el orden de ejecución sea secuencial.
+
+
+###myProcedure.race()
+Empaqueta las tareas no empaquetadas aún para que se ejecuten de forma paralela. En el momento que finalicen todas las tareas del race, se obtiene el conjunto de resultados.
+Por lo tanto, un conjunto de un race devuelve siempre un Array, que es el resultados de cada una de las tareas, si existe.
+```javascript
+```
+
+
+
+
+###myProcedure.launch()
+Lanza los paquetes de tareas de forma ordenada. Si han añadido tareas sin empaquetar, *.launch()* las empaqueta en forma de **queue**.
+**Launch** permite tener control sobre los resultados y errores de los paquetes de tareas.
+
+```javascript
+myProcedure.launch(function(errors){
+    if (errors){
+        console.log("Finalizado con ERRORES", arguments);
+    }else{
+        console.log("Finalizado correctamente", arguments);
+    }
+});
+```
+
+
+
+
+--------------------------------------------
 function launcher(context,name,func,args){
   var catcher = context.done.bind(context,name);
   catcher.result = catcher.bind(context,undefined);
@@ -103,20 +166,6 @@ myProcedure.launch(function(errors){
 });
 
 ---------------------------------------------
-
-var Procedure = require("procedure");
-
-/*
-para ejecutar de forma ordenada, o paralela
-para trabajar con tareras asincronas que deben de resolverse ya sea de forma secuencial o paralela. 
-
-queue()> 
-race()>
-
-
-*/
-
-
 
 var myProcedure = new Procedure();
 //Al añadir las tareas de esta forma se ejecutarán secuencialmente: 
