@@ -1,3 +1,4 @@
+http://jsfiddle.net/lilxelo/8sqc5r0L/
 
 function launcher(context,name,func,args){
   var catcher = context.done.bind(context,name);
