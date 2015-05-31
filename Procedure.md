@@ -56,6 +56,7 @@ Este método permite añadir tareas al procedimiento. Las tareas se añaden, per
 + *taskName*: Opcional. **String** nombre de la tarea.
 + *task*: tarea o función que se añade al procedimiento. Cualquier tarea ejecutada dentro de un procedimiento recibe un controlador para finalizar la tarea: **done();**. Este controlador posibilita informar de un error y/o pasar parámetros al siguiente task en orden de ejecución si fuera necesario. 
 + *taskParams*: Opcional. Parámetros con los que será llamado el task.
+
 **Creación de task con nombre**
 ```javascript
 myProcedure.add("Job-1",function(done){console.log("Tarea 1");done();});
@@ -94,7 +95,21 @@ La recogida de resultados de la ejecución de la tarea anterior se podrá realiz
 ###myProcedure.race()
 Empaqueta las tareas no empaquetadas aún para que se ejecuten de forma paralela. En el momento que finalicen todas las tareas del race, se obtiene el conjunto de resultados.
 Por lo tanto, un conjunto de un race devuelve siempre un Array, que es el resultados de cada una de las tareas, si existe.
+
+En el caso de que se conozca el siguiente task a ejecutar, éste recibe por parámetro este Array:
 ```javascript
+var myProcedure = new Procedure();
+
+myProcedure.add(function(done){console.log("Tarea A");done();});
+myProcedure.add(function(done){console.log("Tarea B");done();});
+myProcedure.add(function(done){console.log("Tarea C");done();});
+
+myProcedure.race(); 
+
+myProcedure.add(function(result,done){console.log("Result-race: ",result);done();});
+
+myProcedure.launch();
+
 ```
 
 
@@ -228,4 +243,3 @@ y la siguiente tarea tendrá que tener en el function(result,done)
 
 
 */
-
