@@ -1,3 +1,65 @@
+Esta librería permite programar tareas a ejecutar mediante un patrón de tiempo. Tiene un control de estado, conociendo en todo momento todas las tareas que se han programado en *Scheduled.jobs* y pudiendo por lo tanto realizar acciones sobre éstas.
+
+Las tareas son objetos de tipo Scheduled.
+
+```javascript
+var Scheduled = require("scheduled");
+
+var myJob = new Scheduled({
+	id: "minuteTaskEven",
+	pattern: "*/2",
+	task: function(){
+		console.log("Minuto par");
+	}
+}).start();
+
+```
+##Job o tarea. var myJob = new Scheduled(...)
+Cada tarea se crea con un conjunto de propiedades:
++ **id**: String. Identificador de la tarea.
++ **pattern**: String. Patrón de tiempo en el que se ejecutará la tarea. Sigue el [formato cron](http://www.nncron.ru/help/EN/working/cron-format.htm).
++ **task**: function. Tarea a ejecutar.
+
+```javascript
+var myJob = new Scheduled({
+	id: "minuteTaskEven",
+	pattern: "*/2",
+	task: function(){
+		console.log("Minuto par");
+	}
+}).start();
+
+```
+
+##Propiedades
+###Scheduled.jobs
+Es una propiedad estática.
+Es de tipo *ObjectArray*, contiene todas las tareas que se han programado.  Cada vez que se crea un nueva tarea programada se inserta en Scheduled.jobs.
+
+Al ser de tipo ObjectArray permite capturar mediante identificador una tarea y manipularla, entre muchas otras funcionalidades. [Ver ObjectArray](https://github.com/bifuer/ObjectArray).
+
+###myJob.last
+Última vez que se ejecutó la tarea. En caso de aún no haberse ejecutado, devolverá *undefined*.
+
+###muJob.next
+Próxima vez que se va a ejecutar la tarea. Si no se va a ejecutar más, devolverá *undefined*.
+
+##Métodos
+###Scheduled.close()
+Es un método estático.
+Para todas tareas programadas.
+
+###myJob.start()
+
+###myJob.stop();
+
+###myJob.launch();
+
+###myJob.clear
+
+
+
+
 http://www.nncron.ru/help/EN/working/cron-format.htm
 
 var Scheduled = require("scheduled");
