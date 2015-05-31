@@ -14,7 +14,7 @@ var myJob = new Scheduled({
 }).start();
 
 ```
-##Job o tarea. var myJob = new Scheduled(...)
+##Crear una tarea
 Cada tarea se crea con un conjunto de propiedades:
 + **id**: String. Identificador de la tarea.
 + **pattern**: String. Patrón de tiempo en el que se ejecutará la tarea. Sigue el [formato cron](http://www.nncron.ru/help/EN/working/cron-format.htm).
@@ -41,7 +41,7 @@ Al ser de tipo ObjectArray permite capturar mediante identificador una tarea y m
 ###myJob.last
 Última vez que se ejecutó la tarea. En caso de aún no haberse ejecutado, devolverá *undefined*.
 
-###muJob.next
+###myJob.next
 Próxima vez que se va a ejecutar la tarea. Si no se va a ejecutar más, devolverá *undefined*.
 
 ##Métodos
@@ -50,15 +50,21 @@ Es un método estático.
 Para todas tareas programadas.
 
 ###myJob.start()
+Inicia la programación de una tarea. Si no toca que se ejecute, no se ejecutará.
 
 ###myJob.stop();
+Para la programación de una tarea.
 
 ###myJob.launch();
+Ejecuta una tarea sin inicial su programación.
 
-###myJob.clear
+###myJob.clear();
+Elimina la tarea de Scheduled.jobs.
 
 
 
+
+------------------------------------
 
 http://www.nncron.ru/help/EN/working/cron-format.htm
 
