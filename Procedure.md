@@ -17,7 +17,7 @@ myProcedure.add(function(done){console.log("Tarea C");done();});
 //Empaquetado de tareas de forma secuencial
 myProcedure.queue();
 
-//Lanzamiento de las tareas de forma secuencial y obtención de errores
+//Lanzamiento de las tareas y obtención de errores
 myProcedure.launch(function(errors){
     if (errors){
         console.log("Finalizado con ERRORES", arguments);
@@ -40,6 +40,7 @@ myProcedure.add(function(done){console.log("Tarea 2C");done();});
 //Empaquetado de tareas de forma paralela
 myProcedure.race();
 
+//Lanzamiento de tareas
 myProcedure.launch(function(errors){
     if (errors){
         console.log("Finalizado con ERRORES", arguments);
