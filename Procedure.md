@@ -1,5 +1,60 @@
 http://jsfiddle.net/lilxelo/8sqc5r0L/
 
+La **clase Procedure** permite trabajar con tareas que deben resolverse de forma **secuencial** o **paralela** de una forma controlada, con obtención de resultados y errores.
+
+**Ejecución de tareas de forma secuencial**
+```javascript
+var Procedure = require("procedure");
+
+//Creación del procedimiento
+var myProcedure = new Procedure();
+
+//Adición de 3 tareas
+myProcedure.add(function(done){console.log("Tarea A");done();});
+myProcedure.add(function(done){console.log("Tarea B");done();});
+myProcedure.add(function(done){console.log("Tarea C");done();});
+
+//Empaquetado de tareas de forma secuencial
+myProcedure.queue();
+
+//Lanzamiento de las tareas de forma secuencial y obtención de errores
+myProcedure.launch(function(errors){
+    if (errors){
+        console.log("Finalizado con ERRORES", arguments);
+    }else{
+        console.log("Finalizado correctamente", arguments);
+    }
+});
+```
+
+**Ejecución de tareas de forma paralela**
+```javascript
+var Procedure = require("procedure");
+
+var myProcedure = new Procedure();
+
+myProcedure.add(function(done){console.log("Tarea 2A");done();});
+myProcedure.add(function(done){console.log("Tarea 2B");done();});
+myProcedure.add(function(done){console.log("Tarea 2C");done();});
+
+//Empaquetado de tareas de forma paralela
+myProcedure.race();
+
+myProcedure.launch(function(errors){
+    if (errors){
+        console.log("Finalizado con ERRORES", arguments);
+    }else{
+        console.log("Finalizado correctamente", arguments);
+    }
+});
+
+```
+
+###Race
+Lanzar n tareas de forma asíncrona, de forma que en el momento que las n tareas finalicen, obtendremos el conjunto de resultados.
+
+###Lanzar tareas de forma secuencial.
+
 function launcher(context,name,func,args){
   var catcher = context.done.bind(context,name);
   catcher.result = catcher.bind(context,undefined);
