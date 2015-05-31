@@ -1,6 +1,6 @@
 http://jsfiddle.net/lilxelo/8sqc5r0L/
 
-La **clase Procedure** permite trabajar con tareas que deben resolverse de forma **secuencial** o **paralela** de una forma controlada, con obtención de resultados y errores.
+La **clase Procedure** permite trabajar con tareas, programando éstas para su ejecución **secuencial** o **paralela**, de una forma controlada, con obtención de resultados y errores.
 
 **Ejecución de tareas de forma secuencial**
 ```javascript
