@@ -199,7 +199,7 @@ i18n.load("i18nSample","./languages");
 ```
 
 ###i18n.refresh()
-
+Si cambia una hoja de traducción, se puede utilizar *i18n.refresh()* para recargar las traducciones.
 
 ###i18n(*node*,{*params*},*language*)
 Método de traducción.
