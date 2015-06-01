@@ -198,6 +198,9 @@ Definición del directorio de traducciones para un nodo concreto.
 i18n.load("i18nSample","./languages"); 
 ```
 
+###i18n.refresh()
+
+
 ###i18n(*node*,{*params*},*language*)
 Método de traducción.
 + *node*: nodo de traducción que deberá estar definido en las hojas de traducciones. Si no estuviera definido aparecerá simplemente el nodo.
