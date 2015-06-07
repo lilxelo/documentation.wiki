@@ -1,6 +1,6 @@
-Esta librería permite programar tareas a ejecutar mediante un patrón de tiempo. Tiene un control de estado, conociendo en todo momento todas las tareas que se han programado en *Scheduled.jobs* y pudiendo por lo tanto realizar acciones sobre éstas.
+Esta librería permite programar tareas a ejecutar mediante un patrón de tiempo. Dispone de control de estado, conociendo en todo momento todas las tareas que se han programado en la propiedad *Scheduled.jobs* y pudiendo por lo tanto, realizar acciones sobre éstas.
 
-Las tareas son objetos de tipo Scheduled.
+Para crear una tarea se instancia un objeto de tipo Scheduled: 
 
 ```javascript
 var Scheduled = require("scheduled");
@@ -15,7 +15,7 @@ var myJob = new Scheduled({
 
 ```
 ##Crear una tarea
-Cada tarea se crea con un conjunto de propiedades:
+Al instanciar el objeto para crea una tarea hay que definir un conjunto de propiedades:
 + **id**: String. Identificador de la tarea.
 + **pattern**: String. Patrón de tiempo en el que se ejecutará la tarea. Sigue el [formato cron](http://www.nncron.ru/help/EN/working/cron-format.htm).
 + **task**: function. Tarea a ejecutar.
@@ -34,7 +34,7 @@ var myJob = new Scheduled({
 
 ##Propiedades
 ###Scheduled.jobs
-Es una propiedad estática.
+Propiedad estática.
 Es de tipo *ObjectArray*, contiene todas las tareas que se han programado.  Cada vez que se crea un nueva tarea programada se inserta en Scheduled.jobs.
 
 Al ser de tipo ObjectArray permite capturar mediante identificador una tarea y manipularla, entre muchas otras funcionalidades. [Ver ObjectArray](https://github.com/bifuer/ObjectArray).
@@ -47,17 +47,17 @@ Próxima vez que se va a ejecutar la tarea. Si no se va a ejecutar más, devolve
 
 ##Métodos
 ###Scheduled.close()
-Es un método estático.
+Método estático.
 Para todas tareas programadas.
 
 ###myJob.start()
 Inicia la programación de una tarea. Si no toca que se ejecute, no se ejecutará.
 
 ###myJob.stop();
-Para la programación de una tarea.
+Detiene la programación de una tarea.
 
 ###myJob.launch();
-Ejecuta una tarea sin inicial su programación.
+Ejecuta una tarea sin iniciar su programación.
 
 ###myJob.clear();
 Elimina la tarea de Scheduled.jobs.
