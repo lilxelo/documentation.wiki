@@ -2,7 +2,7 @@ http://jsfiddle.net/lilxelo/8sqc5r0L/
 
 La **clase Procedure** permite trabajar con tareas, programando éstas para su ejecución **secuencial** o **paralela**, de una forma controlada, con obtención de resultados y errores.
 
-##Ejecución de tareas de forma secuencial
+###Ejecución de tareas de forma secuencial
 
 La ejecución de tareas de forma secuencial se realiza mediante una **cola** (queue). 
 
@@ -31,7 +31,7 @@ myProcedure.launch(function(errors){
 });
 ```
 
-##Ejecución de tareas de forma paralela
+###Ejecución de tareas de forma paralela
 
 Igualmente se añaden tareas al procedimiento mediante `.add()`. Posteriormente se **empaquetan** de forma **paralela** mediante `.race()`. 
 
@@ -62,12 +62,13 @@ myProcedure.launch(function(errors){
 
 ###Ejecución secuencial y paralela
 
-Es posible añadir tareas a un procedimiento, empaquetarlas mediante `.race()` y posteriormente seguir añadiendo tareas y empaquetarlas mediante `.queue()`. Esto creará un **primer paquete** para que las tareas que contiene sean ejecutadas de forma paralela o simultánea, y un **segundo paquete**, **que se ejecutará a la finalización del primero**, las tareas contenidas en éste se ejecutarán de forma paralela. 
+Es posible añadir tareas a un procedimiento, empaquetarlas mediante `.race()` y posteriormente seguir añadiendo tareas y empaquetarlas mediante `
+`.queue()`. Esto creará un **primer paquete** para que las tareas que contiene sean ejecutadas de forma paralela o simultánea, y un **segundo paquete**, **que se ejecutará a la finalización del primero**, las tareas contenidas en éste se ejecutarán de forma paralela. 
 
 Finalmente el método `.launch()` recibe un Array con los resultados de la ejecución de las tareas.
 
-###Empaquetados de tareas en los Procedimientos
-Como ya hemos visto, para definir la forma en la que queremos que se ejecuten un conjunto de tareas utilizamos los métodos ´.queue()´, para empaquetar de forma secuencial, y ´.race()´ para empaquetar de forma paralela. 
+##Empaquetados de tareas en los Procedimientos
+Como ya hemos visto, para definir la forma en la que queremos que se ejecuten un conjunto de tareas utilizamos los métodos `.queue()`, para empaquetar de forma secuencial, y `.race()` para empaquetar de forma paralela. 
 
 Hay que tener en cuenta que **es posible crear multitud de paquetes en un mismo procedimiento**. Los paquetes se ejecutarán en orden de declaración, independientemente de su empaquetado, y podrán pasar parámetros al siguiente paquete a ejecutar, dependiendo de la tipología del mismo (race o queue):
 + Si un
