@@ -73,17 +73,15 @@ Hay que tener en cuenta que **es posible crear multitud de paquetes en un mismo 
 + Si la última tarea de un paquete `.queue()` devuelve un resultado `done.result(resultado)` y la siguiente tarea a ejecutar es conocida, es decir, es una tarea independiente o es una tarea en un `.queue()`, ésta recibirá por parámetro el resultado: 
 
 ```javascript
-myProcedure.add(function(result,done){console.log("result-race: ",result);console.log("Tarea 3A");done.result(15);});
-myProcedure.add(function(result,done){console.log("Tarea 3B");done();});
-myProcedure.add(function(done){console.log("Tarea 3C");done.result(1);});
+//...
+myProcedure.add(function(result,done){done.result(15);});
+myProcedure.add(function(result,done){done();});
+myProcedure.add(function(done){done.result(1);});
 
 myProcedure.queue();
 
-myProcedure.add(function(result,done){console.log("Tarea 4A");done();});
-myProcedure.add(function(done){console.log("Tarea 4B");done();});
-myProcedure.add(function(done){console.log("Tarea 4C");done();});
-
-myProcedure.queue();
+myProcedure.add(function(result,done){console.log(result);done();});
+//....
 ```
 
 ##Métodos
