@@ -83,6 +83,9 @@ myProcedure.queue();
 myProcedure.add(function(result,done){console.log(result);done();});
 //....
 ```
++ Hay que tener en cuenta que en un conjunto de tareas empaquetado mediante `.race()`, nunca sabremos cuál es, ni la primera tarea en ejecutarse ni la última. No obstante, un paquete `.race()` enviará al siguiente paquete, o tarea, un Array de resultados, que contendrá los resultados de todas las tareas contenidas en el `.race()`.
+
++ 
 
 ##Métodos
 ###myProcedure.add( [*taskName*] , *task*, [*taskParams*] );
