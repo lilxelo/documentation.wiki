@@ -69,7 +69,15 @@ Finalmente el método `.launch()` recibe un Array con los resultados de la ejecu
 ##Empaquetados de tareas en los Procedimientos
 Como ya hemos visto, para definir la forma en la que queremos que se ejecuten un conjunto de tareas utilizamos los métodos `.queue()`, para empaquetar de forma secuencial, y `.race()` para empaquetar de forma paralela. 
 
-Hay que tener en cuenta que **es posible crear multitud de paquetes en un mismo procedimiento**. Los paquetes se ejecutarán en orden de declaración, independientemente de su empaquetado, y podrán pasar parámetros al siguiente paquete a ejecutar, dependiendo de la tipología del mismo (race o queue):
+Hay que tener en cuenta que **es posible crear multitud de paquetes en un mismo procedimiento**. Los paquetes se ejecutarán en orden de declaración, independientemente de su empaquetado, y podrán pasar parámetros al siguiente paquete a ejecutar. Hay que tener en cuenta que:
+
++ En un paquete race no se conoce cuál será, ni la primera tarea en ejecutarse ni la última, por lo tanto nunca una tarea de un paquete race recibirá por parámetro algún resultado.  
+
+Dependiendo de la tipología del paquete (race o queue), debemos tener en cuenta que:
+
++ Un paquete `.race()` enviará al siguiente paquete (en el caso de que sea un paquete `.queue()`), o tarea conocida, un Array de resultados que contendrá los resultados de todas las tareas contenidas en el `.race()`. Ver (ejemplo JSFIDDLE)[http://jsfiddle.net/lilxelo/8sqc5r0L/]
+
+
 + Si la última tarea de un paquete `.queue()` devuelve un resultado `done.result(resultado)` y la siguiente tarea a ejecutar es conocida, es decir, es una tarea independiente o es una tarea en un `.queue()`, ésta recibirá por parámetro el resultado: 
 
 ```javascript
@@ -83,9 +91,8 @@ myProcedure.queue();
 myProcedure.add(function(result,done){console.log(result);done();});
 //....
 ```
-+ Hay que tener en cuenta que en un conjunto de tareas empaquetadas mediante `.race()`, nunca sabremos cuál es, ni la primera tarea en ejecutarse ni la última, por lo tanto, nunca ninguna tarea de un paquete de esta tipología recibirá por parámetro ningún resultado. No obstante, un paquete `.race()` enviará al siguiente paquete (en el caso de que sea un paquete `.queue()`), o tarea conocida, un Array de resultados que contendrá los resultados de todas las tareas contenidas en el `.race()`. Ver (ejemplo JSFIDDLE)[http://jsfiddle.net/lilxelo/8sqc5r0L/]
 
-+ 
+
 
 ##Métodos
 ###myProcedure.add( [*taskName*] , *task*, [*taskParams*] );
