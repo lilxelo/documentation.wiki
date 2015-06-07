@@ -35,7 +35,7 @@ myProcedure.launch(function(errors){
 
 Igualmente se añaden tareas al procedimiento mediante `.add()`. Posteriormente se **empaquetan** de forma **paralela** mediante `.race()`. 
 
-El empaquetado es simplemente una ordenación de las tareas en el procedimiento, al empaquetar nunca se ejecutan las tareas. Las tareas serán ejecutadas siempre cuando se lance el método `.launch()`.
+El empaquetado es simplemente la creación de un conjunto de tareas que se ejecutarán de una forma determinada, al empaquetar nunca se ejecutan las tareas. Las tareas serán ejecutadas siempre cuando se lance el método `.launch()`.
 
 ```javascript
 var Procedure = require("procedure");
@@ -62,8 +62,7 @@ myProcedure.launch(function(errors){
 
 ###Ejecución secuencial y paralela
 
-Es posible añadir tareas a un procedimiento, empaquetarlas mediante `.race()` y posteriormente seguir añadiendo tareas y empaquetarlas mediante `
-`.queue()`. Esto creará un **primer paquete** para que las tareas que contiene sean ejecutadas de forma paralela o simultánea, y un **segundo paquete**, **que se ejecutará a la finalización del primero**, las tareas contenidas en éste se ejecutarán de forma paralela. 
+Es posible añadir tareas a un procedimiento, empaquetarlas mediante `.race()` y posteriormente seguir añadiendo tareas y empaquetarlas mediante `.queue()`. Esto creará un **primer paquete** para que las tareas que contiene sean ejecutadas de forma paralela o simultánea, y un **segundo paquete**, **que se ejecutará a la finalización del primero**, y las tareas contenidas en éste se ejecutarán de forma paralela. 
 
 Finalmente el método `.launch()` recibe un Array con los resultados de la ejecución de las tareas.
 
@@ -71,8 +70,21 @@ Finalmente el método `.launch()` recibe un Array con los resultados de la ejecu
 Como ya hemos visto, para definir la forma en la que queremos que se ejecuten un conjunto de tareas utilizamos los métodos `.queue()`, para empaquetar de forma secuencial, y `.race()` para empaquetar de forma paralela. 
 
 Hay que tener en cuenta que **es posible crear multitud de paquetes en un mismo procedimiento**. Los paquetes se ejecutarán en orden de declaración, independientemente de su empaquetado, y podrán pasar parámetros al siguiente paquete a ejecutar, dependiendo de la tipología del mismo (race o queue):
-+ Si un
++ Si la última tarea de un paquete `.queue()` devuelve un resultado `done.result(resultado)` y la siguiente tarea a ejecutar es conocida, es decir, es una tarea independiente o es una tarea en un `.queue()`, ésta recibirá por parámetro el resultado: 
 
+```javascript
+myProcedure.add(function(result,done){console.log("result-race: ",result);console.log("Tarea 3A");done.result(15);});
+myProcedure.add(function(result,done){console.log("Tarea 3B");done();});
+myProcedure.add(function(done){console.log("Tarea 3C");done.result(1);});
+
+myProcedure.queue();
+
+myProcedure.add(function(result,done){console.log("Tarea 4A");done();});
+myProcedure.add(function(done){console.log("Tarea 4B");done();});
+myProcedure.add(function(done){console.log("Tarea 4C");done();});
+
+myProcedure.queue();
+```
 
 ##Métodos
 ###myProcedure.add( [*taskName*] , *task*, [*taskParams*] );
