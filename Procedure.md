@@ -83,7 +83,8 @@ myProcedure.queue();
 myProcedure.add(function(result,done){console.log(result);done();});
 //....
 ```
-+ Hay que tener en cuenta que en un conjunto de tareas empaquetadas mediante `.race()`, nunca sabremos cuál es, ni la primera tarea en ejecutarse ni la última, por lo tanto, nunca ninguna tarea de un paquete de esta tipología recibirá por parámetro ningún resultado. No obstante, un paquete `.race()` enviará al siguiente paquete (en el caso de que se un paquete `.queue()`), o tarea conocida, un Array de resultados, que contendrá los resultados de todas las tareas contenidas en el `.race()`. Ver (ejemplo JSFIDDLE)[http://jsfiddle.net/lilxelo/8sqc5r0L/]
++ Hay que tener en cuenta que en un conjunto de tareas empaquetadas mediante `.race()`, nunca sabremos cuál es, ni la primera tarea en ejecutarse ni la última, por lo tanto, nunca ninguna tarea de un paquete de esta tipología recibirá por parámetro ningún resultado. No obstante, un paquete `.race()` enviará al siguiente paquete (en el caso de que sea un paquete `.queue()`), o tarea conocida, un Array de resultados que contendrá los resultados de todas las tareas contenidas en el `.race()`. Ver (ejemplo JSFIDDLE)[http://jsfiddle.net/lilxelo/8sqc5r0L/]
+
 + 
 
 ##Métodos
