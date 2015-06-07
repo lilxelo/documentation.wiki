@@ -2,7 +2,11 @@ http://jsfiddle.net/lilxelo/8sqc5r0L/
 
 La **clase Procedure** permite trabajar con tareas, programando éstas para su ejecución **secuencial** o **paralela**, de una forma controlada, con obtención de resultados y errores.
 
-**Ejecución de tareas de forma secuencial**
+##Ejecución de tareas de forma secuencial
+
+La ejecución de tareas de forma secuencial se realiza mediante una **cola** (queue). 
+
+Primero se agregan mediante `.add()` tareas al procedimiento, y posteriormente se **empaquetan** en una **cola** con `.queue()`.
 ```javascript
 var Procedure = require("procedure");
 
@@ -27,7 +31,12 @@ myProcedure.launch(function(errors){
 });
 ```
 
-**Ejecución de tareas de forma paralela**
+##Ejecución de tareas de forma paralela
+
+Igualmente se añaden tareas al procedimiento mediante `.add()`. Posteriormente se **empaquetan** de forma **paralela** mediante `.race()`. 
+
+El empaquetado es simplemente una ordenación de las tareas en el procedimiento, al empaquetar nunca se ejecutan las tareas. 
+
 ```javascript
 var Procedure = require("procedure");
 
@@ -50,6 +59,18 @@ myProcedure.launch(function(errors){
 });
 
 ```
+
+###Ejecución secuencial y paralela
+
+Es posible añadir tareas a un procedimiento, empaquetarlas mediante `.race()` y posteriormente seguir añadiendo tareas y empaquetarlas mediante `.queue()`. Esto creará un primer paquete para que las tareas que contiene sean ejecutadas de forma paralela o simultánea, y otro paquete que se ejecutará a la finalización del primero, y las tareas contenidas en éste se ejecutarán de forma secuencial. 
+
+
+###Empaquetados de tareas en los Procedimientos
+Como ya hemos visto, para definir la forma en la que queremos que se ejecuten un conjunto de tareas utilizamos los métodos ´.queue()´, para empaquetar de forma secuencial, y ´.race()´ para empaquetar de forma paralela. 
+
+Hay que tener en cuenta que dentro de un mismo procedimiento podremos crear multitud de paquetes. Los paquetes se ejecutarán en orden de declaración, y podrán pasar parámetros al siguiente paquete a ejecutar, dependiendo de la tipología del mismo (race o queue):
++ Si un
+
 
 ##Métodos
 ###myProcedure.add( [*taskName*] , *task*, [*taskParams*] );
