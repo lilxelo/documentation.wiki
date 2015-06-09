@@ -1,3 +1,20 @@
+####**Getting Started - ENGLISH**
+- [Setting Environment](Pillars.js-Getting-Started#setting-the-environment-nodejs-beginners)
+- [The Framework](Pillars.js-Getting-Started#the-frameworkk)
+ - [ENV](Pillars.js-Getting-Started#env-environment)
+ - [Route](Pillars.js-Getting-Started#route)
+ - [Gangway](Pillars.js-Getting-Started#gangway-gw)
+ - [Plugin (brief) ](Pillars.js-Getting-Started#plugin-brief)
+- [A simple application](Pillars.js-Getting-Started#a-simple-application)
+
+Deepening...
+- [Route y Gangway](Pillars.js-Getting-Started#route-and-gangway)
+- [Plugins](Pillars.js-Getting-Started#plugins)
+
+---
+
+
+
 # Welcome to **Pillars.js**, a modular and scalable framework for Web Development in NodeJS.
 
 With a simple and modular approach lets you introduce in Node.js with a soft learning curve, if you're an advanced JS developer, get an organized and efficient environment. 
